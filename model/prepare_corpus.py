@@ -270,10 +270,19 @@ def main():
         if any(not isinstance(item.get(key), str) or not item[key].strip() for key in required):
             raise SystemExit(f"Missing required metadata or text at line {line_number}")
         for field in ("source_url", "license_url"):
-            parsed_url = urlparse(item[field])
-            if parsed_url.scheme != "https" or not parsed_url.hostname:
+            try:
+                parsed_url = urlparse(item[field])
+                safe_https = (
+                    parsed_url.scheme == "https"
+                    and bool(parsed_url.hostname)
+                    and parsed_url.username is None
+                    and parsed_url.password is None
+                )
+            except ValueError:
+                safe_https = False
+            if not safe_https:
                 raise SystemExit(
-                    f"Invalid {field} at line {line_number}; expected an absolute HTTPS URL"
+                    f"Invalid {field} at line {line_number}; expected an absolute HTTPS URL without embedded credentials"
                 )
         if item["rights_basis"] not in ALLOWED_RIGHTS_BASIS:
             raise SystemExit(
