@@ -277,6 +277,17 @@ class CorpusPreparationTests(unittest.TestCase):
                     or "Invalid source_date" in result.stderr
                 )
 
+    def test_rejects_embedded_credentials_in_source_and_license_urls(self):
+        for field in ("source_url", "license_url"):
+            rows = self.make_records()
+            rows[0][field] = "https://reviewer:secret@example.org/resource"
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                result = self.run_prepare(root, rows)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("without embedded credentials", result.stderr)
+                self.assertFalse((root / "prepared").exists())
+
     def test_manifest_reports_rights_basis_coverage(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
