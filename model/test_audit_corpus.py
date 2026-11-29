@@ -170,6 +170,19 @@ class CorpusAuditTests(unittest.TestCase):
             self.assertGreater(report["error_count"], 0)
             self.assertFalse(report["approval_granted"])
 
+    def test_rejects_embedded_credentials_in_https_metadata_without_echoing_them(self):
+        row = self.record()
+        row["source_url"] = "https://reviewer:private@example.org/source"
+        row["license_url"] = "https://reviewer:private@example.org/license"
+        with tempfile.TemporaryDirectory() as directory:
+            result, report = self.run_audit(Path(directory), [row])
+            self.assertEqual(result.returncode, 1)
+            codes = {item["code"] for item in report["findings"]}
+            self.assertIn("invalid_source_url", codes)
+            self.assertIn("invalid_license_url", codes)
+            self.assertNotIn("reviewer:private", result.stdout)
+            self.assertNotIn("reviewer:private", json.dumps(report))
+
     def test_noncommercial_license_is_reported_without_approving_data(self):
         row = self.record()
         row["license"] = "CC-BY-NC-SA-4.0"
