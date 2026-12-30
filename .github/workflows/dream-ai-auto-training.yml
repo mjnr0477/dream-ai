@@ -1,4 +1,4 @@
-name: DREAM AI automatic GPU training
+name: DREAM AI Kaggle GPU training launcher
 
 on:
   schedule:
