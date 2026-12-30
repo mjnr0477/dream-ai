@@ -65,10 +65,27 @@ jobs:
           print("VALIDATION RECORDS:", summary.get("validation_records", 0))
           PY
 
-      - name: Stop safely when data is not eligible
-        if: steps.prepare.outputs.eligible != 'true'
+      - name: Report missing Dream AI database setup
+        if: steps.setup.outputs.configured != 'true'
         run: |
-          echo "No new eligible reviewed dataset. No model training was started."
+          {
+            echo "## DREAM AI adapter training"
+            echo ""
+            echo "Training was **not started** because the dedicated Dream AI Supabase URL and service-role secret are not configured."
+            echo "No training dataset was queried and no model candidate was produced."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Training not started: dedicated Dream AI database configuration is missing."
+
+      - name: Stop safely when data is not eligible
+        if: steps.setup.outputs.configured == 'true' && steps.prepare.outputs.eligible != 'true'
+        run: |
+          {
+            echo "## DREAM AI adapter training"
+            echo ""
+            echo "Training was **not started** because no new eligible human-reviewed dataset passed the preparation gate."
+            echo "No model candidate was produced."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "No eligible reviewed dataset. No model training was started."
 
       - name: Validate API credentials
         if: steps.prepare.outputs.eligible == 'true'
