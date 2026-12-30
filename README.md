@@ -16,7 +16,9 @@ DREAM has its own decoder-only transformer architecture, byte-tokenizer default,
 
 ## Verified identity
 
-DREAM AI is the independent AI project created by **Mathias Simiyu**. Its mission is to help people learn, create, reason and find reliable information through transparent, evidence-based assistance. The application injects this verified product identity into every model system prompt. This product identity does not imply that every model weight was personally authored by the creator or that the native from-scratch model is already production-trained. Dream Education, Dream Wi-Fi and VYBORA are separate projects.\n\n## Current application
+DREAM AI is the independent AI project created by **Mathias Simiyu**. Its mission is to help people learn, create, reason and find reliable information through transparent, evidence-based assistance. The application injects this verified product identity into every model system prompt. This product identity does not imply that every model weight was personally authored by the creator or that the native from-scratch model is already production-trained. Dream Education, Dream Wi-Fi and VYBORA are separate projects.
+
+## Current application
 
 - Responsive mobile-first chat workspace.
 - General, coding, learning and public-source Research modes. Public research combines Wikipedia excerpts, Wikidata public entity records, GDELT news headlines from the last seven days, Crossref/OpenAlex, arXiv and Semantic Scholar scholarly metadata/abstracts, Europe PMC records and abstracts, PubMed citations and abstracts where supplied, and public GitHub repository metadata for coding queries. Optional Brave Search integration adds general web-index results when `DREAM_BRAVE_SEARCH_API_KEY` is configured server-side. Retrieved records are cited as evidence leads; they are not proof, full-page extraction or unrestricted web access.
@@ -48,7 +50,11 @@ When a stack is not supplied, DREAM chooses a suitable mainstream framework and 
 
 **Execution boundary:** DREAM does not yet run generated code in an isolated build sandbox. A generated project is not proof of a successful build, test, emulator run or deployment. DREAM must label those checks as not run until a separately secured execution environment is integrated. Platform release may also require tools or services such as Xcode on macOS, Android SDKs, signing credentials, hardware, provider approval or cloud accounts.
 
-## Plugin ecosystem and connected accounts\n\nDREAM includes a searchable, guest-first Plugins directory. Public connectors are enabled read-only; integrations that need official account consent or provider approval are clearly marked. Gmail is implemented as the first private account connector with Google OAuth, encrypted token storage and read-only mail retrieval; it remains disabled until operator-side OAuth credentials and durable persistent storage are configured. It remains disabled until operator-side OAuth credentials and durable persistent storage are configured. See [PLUGIN_ECOSYSTEM.md](docs/PLUGIN_ECOSYSTEM.md) for status and setup requirements.\n\n## Keyless information source catalogue
+## Plugin ecosystem and connected accounts
+
+DREAM includes a searchable, guest-first Plugins directory. Public connectors are enabled read-only; integrations that need official account consent or provider approval are clearly marked. Gmail is implemented as the first private account connector with Google OAuth, encrypted token storage and read-only mail retrieval; it remains disabled until operator-side OAuth credentials and durable persistent storage are configured. See [PLUGIN_ECOSYSTEM.md](docs/PLUGIN_ECOSYSTEM.md) for status and setup requirements.
+
+## Keyless information source catalogue
 
 See [KEYLESS_INFORMATION_SOURCES.md](docs/KEYLESS_INFORMATION_SOURCES.md) and the machine-readable [source catalogue](data/keyless-source-catalog.json) for existing public connectors, additional no-key sources, rate limits, licensing boundaries and the autonomous training gap.
 
